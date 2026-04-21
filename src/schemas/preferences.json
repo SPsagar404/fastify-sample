@@ -1,0 +1,7 @@
+{
+  "title": "Preferences Schema",
+  "type": "object",
+  "properties": {
+    "DATABASE_URL": { "type": "string" }
+  }
+}

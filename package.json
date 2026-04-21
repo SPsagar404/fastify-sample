@@ -1,0 +1,68 @@
+{
+  "name": "my-fastify-app",
+  "version": "1.0.0",
+  "description": "Fastify TypeScript Starter",
+  "main": "src/server.ts",
+  "scripts": {
+    "build": "tsup",
+    "compile-schemas": "json2ts -i src/schemas -o src/types",
+    "dev": "npm run compile-schemas && npm run dev:watch",
+    "dev:debug": "npm run compile-schemas && tsx --inspect src/server.ts",
+    "dev:watch": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "typecheck": "tsc -noEmit",
+    "db:generate": "npx prisma generate",
+    "db:migrate:dev": "npx prisma migrate dev --create-only --name migrate",
+    "db:migrate:apply": "npx prisma migrate deploy"
+  },
+  "tsup": {
+    "entry": [
+      "src/**/*.ts"
+    ],
+    "splitting": false,
+    "sourcemap": true,
+    "clean": true,
+    "format": [
+      "cjs"
+    ],
+    "target": "es2020"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fastify/autoload": "^6.3.1",
+    "@fastify/awilix": "^8.2.0",
+    "@fastify/cors": "^11.2.0",
+    "@fastify/env": "^6.0.0",
+    "@fastify/etag": "^6.1.0",
+    "@fastify/helmet": "^13.0.2",
+    "@fastify/multipart": "^10.0.0",
+    "@fastify/rate-limit": "^10.3.0",
+    "@fastify/sensible": "^6.0.4",
+    "@fastify/swagger": "^9.7.0",
+    "@fastify/swagger-ui": "^5.2.5",
+    "@prisma/adapter-pg": "^7.7.0",
+    "@prisma/client": "^7.7.0",
+    "@sinclair/typebox": "^0.34.49",
+    "awilix": "^13.0.3",
+    "close-with-grace": "^2.5.0",
+    "dotenv": "^17.4.2",
+    "fastify": "^5.8.5",
+    "fastify-plugin": "^5.1.0",
+    "fastify-tsconfig": "^3.0.0",
+    "pg": "^8.20.0",
+    "swagger-jsdoc": "^6.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "@types/swagger-jsdoc": "^6.0.4",
+    "cross-env": "^10.1.0",
+    "json-schema-to-typescript": "^15.0.4",
+    "prettier": "^3.8.3",
+    "prisma": "^7.7.0",
+    "tsup": "^8.5.1",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2"
+  }
+}

@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ── CRUD Entity ────────────────────────────────────────────────────────
+// Spring equivalent: @Entity @Table(name="Product")
+model Product {
+  id          Int      @id @default(autoincrement())   // @Id @GeneratedValue
+  name        String                                    // @Column NOT NULL
+  description String?                                  // @Column nullable=true
+  price       Float                                    // @Column NOT NULL
+  stock       Int      @default(0)                     // @Column default=0
+  createdAt   DateTime @default(now())                 // @CreationTimestamp
+  updatedAt   DateTime @updatedAt                      // @UpdateTimestamp
+}
